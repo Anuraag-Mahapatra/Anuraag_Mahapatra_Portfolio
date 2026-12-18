@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anuraag-mahapatra.github.io/Anuraag_Mahapatra_Portfolio/sitemap.xml
