@@ -25,7 +25,7 @@ const BOOT_LINES = [
   { id: 'b09', tag: 'AUTH', text: 'Verifying PoC writeup: CWE-89 Login Bypass (P1 - Critical)' },
   { id: 'b10', tag: 'HASH', text: 'SHA-256 checksum verified :: 0 integrity violations' },
   { id: 'b11', tag: 'UI', text: 'Binding GPU compositor & interactive terminal shell' },
-  { id: 'b12', tag: 'OK', text: 'ACCESS GRANTED // Welcome to anuraag@outr:~/sec' },
+  { id: 'b12', tag: 'OK', text: 'ACCESS GRANTED :: Welcome to anuraag@outr:~/sec' },
 ];
 
 function BootOverlay({ onComplete }) {
@@ -37,7 +37,6 @@ function BootOverlay({ onComplete }) {
   const y = useMotionValue(0);
   const overlayOpacity = useTransform(y, [-240, 0], [0.25, 1]);
 
-  // Flood commands smoothly at 68ms per line (~0.8s flood + 0.28s settle)
   useEffect(() => {
     const interval = setInterval(() => {
       setVisibleCount((prev) => {
@@ -52,7 +51,6 @@ function BootOverlay({ onComplete }) {
     return () => clearInterval(interval);
   }, []);
 
-  // Auto-dismiss shortly after final ACCESS GRANTED line prints
   useEffect(() => {
     if (visibleCount < BOOT_LINES.length) return undefined;
     const timer = setTimeout(() => {
@@ -61,7 +59,6 @@ function BootOverlay({ onComplete }) {
     return () => clearTimeout(timer);
   }, [visibleCount, onComplete]);
 
-  // Keep command feed pinned to newest line
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -135,16 +132,16 @@ function BootOverlay({ onComplete }) {
               transition: { duration: 0.28, ease: EASE_OUT },
             }
       }
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black px-5 text-green-400 select-none"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F3F6F4] px-5 text-green-900 select-none dark:bg-black dark:text-green-400"
     >
-      <div className="scanlines pointer-events-none absolute inset-0 opacity-45" />
+      <div className="scanlines pointer-events-none absolute inset-0 opacity-35 dark:opacity-45" />
 
-      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-green-500/35 bg-[#020503] shadow-[0_0_70px_rgba(34,197,94,0.14)]">
+      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-green-800/25 bg-[#040805] shadow-[0_24px_70px_rgba(0,0,0,0.22)] dark:border-green-500/35 dark:bg-[#020503] dark:shadow-[0_0_70px_rgba(34,197,94,0.14)]">
         {/* Terminal Top Bar */}
-        <div className="flex items-center justify-between border-b border-green-500/25 bg-[#040A05] px-4 py-2.5 font-['Geist_Mono',ui-monospace,monospace] text-[11px]">
+        <div className="flex items-center justify-between border-b border-green-500/25 bg-[#071009] px-4 py-2.5 font-['Geist_Mono',ui-monospace,monospace] text-[11px]">
           <div className="flex items-center gap-2 text-green-400">
             <Terminal className="h-3.5 w-3.5" />
-            <span>BOOT_SEQ // anuraag@outr</span>
+            <span>{'BOOT_SEQ // anuraag@outr'}</span>
           </div>
 
           <button
@@ -191,7 +188,7 @@ function BootOverlay({ onComplete }) {
         </div>
 
         {/* Compositor-Only scaleX Progress Footer */}
-        <div className="border-t border-green-500/20 bg-[#040A05] px-5 py-3.5 font-['Geist_Mono',ui-monospace,monospace] text-[11px]">
+        <div className="border-t border-green-500/20 bg-[#071009] px-5 py-3.5 font-['Geist_Mono',ui-monospace,monospace] text-[11px]">
           <div className="flex items-center justify-between text-green-400/80 tabular-nums">
             <span>
               {visibleCount >= BOOT_LINES.length
@@ -211,7 +208,7 @@ function BootOverlay({ onComplete }) {
       </div>
 
       {/* Swipe-Up Affordance */}
-      <div className="relative z-10 mt-6 flex items-center gap-1.5 font-['Geist_Mono',ui-monospace,monospace] text-[11px] text-green-500/70">
+      <div className="relative z-10 mt-6 flex items-center gap-1.5 font-['Geist_Mono',ui-monospace,monospace] text-[11px] text-green-800/80 dark:text-green-500/70">
         <ChevronUp className="h-3.5 w-3.5" />
         <span>Swipe up or press ESC to enter immediately</span>
       </div>

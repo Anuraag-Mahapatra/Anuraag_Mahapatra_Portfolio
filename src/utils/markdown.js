@@ -1,7 +1,7 @@
 /**
  * Strictly linear O(n) Markdown-to-block parser.
- * Never uses backtracking while-loops and cleanly resolves parentheses
- * in image paths like ./Screenshots/Screenshot_(367).png across Vite BASE_URL.
+ * Resolves parentheses in screenshot filenames (e.g., Screenshot_(367).png)
+ * cleanly across Vite BASE_URL without backtracking regexes.
  */
 export function parseMarkdownBlocks(markdownText) {
   const lines = markdownText.replace(/\r\n/g, '\n').split('\n');

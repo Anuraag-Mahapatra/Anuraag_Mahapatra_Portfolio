@@ -22,7 +22,7 @@ const STAGES = [
     status: 'VULNERABLE_INPUT',
     title: 'Inject SQL comment syntax into the email JSON body',
     summary:
-      'Burp Repeater sends an unparameterized email string ending in SQL single-quote and comment syntax (`\'--`) alongside any arbitrary password.',
+      "Burp Repeater sends an unparameterized email string ending in SQL single-quote and comment syntax ('--) alongside any arbitrary password.",
     codeLang: 'http',
     code: `POST /rest/user/login HTTP/1.1
 Host: localhost:3000
@@ -121,10 +121,10 @@ export default function KillChainMoment({ onReadFullReport }) {
     <section id="killchain" className="scroll-mt-24 py-24">
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div>
-          <p className="font-['Geist_Mono',ui-monospace,monospace] text-xs uppercase tracking-widest text-emerald-400">
-            02 // Anatomy of an Exploit
+          <p className="font-['Geist_Mono',ui-monospace,monospace] text-xs uppercase tracking-widest text-green-700 dark:text-green-400">
+            {'02 // Anatomy of an Exploit'}
           </p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-zinc-50 sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-zinc-950 sm:text-4xl dark:text-zinc-50">
             OWASP Juice Shop SQLi Kill-Chain.
           </h2>
         </div>
@@ -133,27 +133,32 @@ export default function KillChainMoment({ onReadFullReport }) {
           <button
             type="button"
             onClick={() => setSignalPaused((prev) => !prev)}
-            aria-label={signalPaused ? 'Resume signal diagram' : 'Pause signal diagram'}
-            className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0A0E12] px-3 py-1.5 font-['Geist_Mono',ui-monospace,monospace] text-[11px] text-zinc-400 hover:border-emerald-500/40 hover:text-zinc-200"
+            aria-label={
+              signalPaused ? 'Resume signal diagram' : 'Pause signal diagram'
+            }
+            className="pressable inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white px-3 py-1.5 font-['Geist_Mono',ui-monospace,monospace] text-[11px] text-zinc-600 hover:border-green-700/50 hover:text-zinc-900 dark:border-white/10 dark:bg-[#0A0E12] dark:text-zinc-400 dark:hover:border-green-500/40 dark:hover:text-zinc-200"
           >
-            {signalPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+            {signalPaused ? (
+              <Play className="h-3 w-3" />
+            ) : (
+              <Pause className="h-3 w-3" />
+            )}
             {signalPaused ? 'Resume Signal' : 'Pause Signal'}
           </button>
 
           <button
             type="button"
             onClick={onReadFullReport}
-            className="pressable inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 font-['Geist_Mono',ui-monospace,monospace] text-[11px] text-emerald-300 hover:bg-emerald-500/20"
+            className="pressable inline-flex items-center gap-1.5 rounded-full border border-green-700/30 bg-green-50 px-3.5 py-1.5 font-['Geist_Mono',ui-monospace,monospace] text-[11px] text-green-800 hover:bg-green-100 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-300 dark:hover:bg-green-500/20"
           >
             Open Full Writeup
           </button>
         </div>
       </div>
 
-      {/* Main Interactive Frame */}
-      <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-[#0A0E12]">
+      <div className="mt-8 overflow-hidden rounded-2xl border border-zinc-200 bg-white/95 shadow-[0_8px_30px_rgba(0,0,0,0.04)] backdrop-blur-xs dark:border-white/10 dark:bg-[#0A0E12] dark:shadow-none">
         {/* Pulsing Architecture Signal Diagram */}
-        <div className="border-b border-white/10 bg-[#080B0E] px-5 py-5">
+        <div className="border-b border-zinc-200 bg-zinc-50/90 px-5 py-5 dark:border-white/10 dark:bg-[#080B0E]">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {STAGES.map((stage, idx) => {
               const active = idx === step;
@@ -166,37 +171,57 @@ export default function KillChainMoment({ onReadFullReport }) {
                   aria-current={active ? 'step' : undefined}
                   className={`pressable relative flex flex-col items-start rounded-xl border p-3.5 text-left ${
                     active
-                      ? isPatched && idx === 3
-                        ? 'border-emerald-400/60 bg-emerald-500/10'
-                        : 'border-emerald-500/50 bg-emerald-500/[0.08]'
+                      ? 'border-green-600/60 bg-green-50 dark:border-green-500/50 dark:bg-green-500/10'
                       : passed
-                        ? 'border-white/15 bg-white/[0.02] text-zinc-300'
-                        : 'border-white/10 bg-transparent text-zinc-500 hover:border-white/20 hover:text-zinc-300'
+                        ? 'border-zinc-300 bg-white text-zinc-700 dark:border-white/15 dark:bg-white/[0.02] dark:text-zinc-300'
+                        : 'border-zinc-200 bg-transparent text-zinc-500 hover:border-zinc-300 hover:text-zinc-800 dark:border-white/10 dark:text-zinc-500 dark:hover:border-white/20 dark:hover:text-zinc-300'
                   }`}
                 >
                   <div className="flex w-full items-center justify-between font-['Geist_Mono',ui-monospace,monospace] text-[11px] tabular-nums">
-                    <span className={active ? 'text-emerald-400' : 'text-zinc-500'}>
+                    <span
+                      className={
+                        active
+                          ? 'text-green-700 dark:text-green-400'
+                          : 'text-zinc-500'
+                      }
+                    >
                       {`${stage.num} // ${stage.label}`}
                     </span>
                     {idx === 3 ? (
                       <ShieldCheck
-                        className={`h-3.5 w-3.5 ${active ? 'text-emerald-400' : 'text-zinc-600'}`}
+                        className={`h-3.5 w-3.5 ${
+                          active
+                            ? 'text-green-700 dark:text-green-400'
+                            : 'text-zinc-400 dark:text-zinc-600'
+                        }`}
                       />
                     ) : idx === 1 ? (
                       <Database
-                        className={`h-3.5 w-3.5 ${active ? 'text-emerald-400' : 'text-zinc-600'}`}
+                        className={`h-3.5 w-3.5 ${
+                          active
+                            ? 'text-green-700 dark:text-green-400'
+                            : 'text-zinc-400 dark:text-zinc-600'
+                        }`}
                       />
                     ) : idx === 2 ? (
                       <ShieldAlert
-                        className={`h-3.5 w-3.5 ${active ? 'text-amber-400' : 'text-zinc-600'}`}
+                        className={`h-3.5 w-3.5 ${
+                          active
+                            ? 'text-amber-600 dark:text-amber-400'
+                            : 'text-zinc-400 dark:text-zinc-600'
+                        }`}
                       />
                     ) : (
                       <Lock
-                        className={`h-3.5 w-3.5 ${active ? 'text-emerald-400' : 'text-zinc-600'}`}
+                        className={`h-3.5 w-3.5 ${
+                          active
+                            ? 'text-green-700 dark:text-green-400'
+                            : 'text-zinc-400 dark:text-zinc-600'
+                        }`}
                       />
                     )}
                   </div>
-                  <span className="mt-1.5 font-['Geist_Mono',ui-monospace,monospace] text-xs font-medium text-zinc-200">
+                  <span className="mt-1.5 font-['Geist_Mono',ui-monospace,monospace] text-xs font-medium text-zinc-900 dark:text-zinc-200">
                     {stage.node}
                   </span>
                 </button>
@@ -204,7 +229,6 @@ export default function KillChainMoment({ onReadFullReport }) {
             })}
           </div>
 
-          {/* Signal Pulse Conduit */}
           <svg
             aria-hidden="true"
             viewBox="0 0 800 18"
@@ -216,7 +240,7 @@ export default function KillChainMoment({ onReadFullReport }) {
               y1="9"
               x2="800"
               y2="9"
-              stroke="rgba(255,255,255,0.08)"
+              className="stroke-zinc-300 dark:stroke-white/10"
               strokeWidth="2"
             />
             <line
@@ -224,7 +248,7 @@ export default function KillChainMoment({ onReadFullReport }) {
               y1="9"
               x2={`${((step + 1) / STAGES.length) * 800}`}
               y2="9"
-              stroke={isPatched ? '#34d399' : '#10b981'}
+              stroke={isPatched ? '#16a34a' : '#22c55e'}
               strokeWidth="2"
               className={`signal-line ${signalPaused ? 'signal-line-paused' : ''}`}
             />
@@ -251,36 +275,36 @@ export default function KillChainMoment({ onReadFullReport }) {
                 <span
                   className={`inline-block rounded-full border px-2.5 py-0.5 font-['Geist_Mono',ui-monospace,monospace] text-[10px] tracking-wider ${
                     isPatched
-                      ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300'
-                      : 'border-amber-500/35 bg-amber-500/10 text-amber-300'
+                      ? 'border-green-700/30 bg-green-50 text-green-800 dark:border-green-500/35 dark:bg-green-500/10 dark:text-green-300'
+                      : 'border-amber-600/35 bg-amber-50 text-amber-800 dark:border-amber-500/35 dark:bg-amber-500/10 dark:text-amber-300'
                   }`}
                 >
                   {current.status}
                 </span>
-                <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-zinc-50">
+                <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-zinc-950 dark:text-zinc-50">
                   {current.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                   {current.summary}
                 </p>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-[#06080A] lg:col-span-7">
-                <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 font-['Geist_Mono',ui-monospace,monospace] text-[11px] text-zinc-500">
+              {/* Code console stays dark in both modes for syntax legibility */}
+              <div className="overflow-hidden rounded-xl border border-zinc-900/15 bg-[#06080A] lg:col-span-7 dark:border-white/10">
+                <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 font-['Geist_Mono',ui-monospace,monospace] text-[11px] text-zinc-400">
                   <span>{current.node}</span>
                   <span>{current.codeLang}</span>
                 </div>
-                <pre className="overflow-x-auto p-4 font-['Geist_Mono',ui-monospace,monospace] text-xs leading-relaxed text-emerald-300">
+                <pre className="overflow-x-auto p-4 font-['Geist_Mono',ui-monospace,monospace] text-xs leading-relaxed text-green-300">
                   <code>{current.code}</code>
                 </pre>
               </div>
             </motion.div>
           </AnimatePresence>
 
-          {/* Step Controls */}
-          <div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5">
+          <div className="mt-7 flex items-center justify-between border-t border-zinc-200 pt-5 dark:border-white/10">
             <span className="font-['Geist_Mono',ui-monospace,monospace] text-xs text-zinc-500 tabular-nums">
-              Stage {step + 1} / {STAGES.length}
+              {`Stage ${step + 1} / ${STAGES.length}`}
             </span>
 
             <div className="flex items-center gap-2">
@@ -289,7 +313,7 @@ export default function KillChainMoment({ onReadFullReport }) {
                 onClick={() => goToStep(step - 1)}
                 disabled={step === 0}
                 aria-label="Previous exploit stage"
-                className="pressable inline-flex items-center gap-1 rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-medium text-zinc-300 hover:border-white/25 disabled:cursor-not-allowed disabled:opacity-35"
+                className="pressable inline-flex items-center gap-1 rounded-full border border-zinc-300 px-3.5 py-1.5 text-xs font-medium text-zinc-700 hover:border-zinc-400 disabled:cursor-not-allowed disabled:opacity-35 dark:border-white/10 dark:text-zinc-300 dark:hover:border-white/25"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 Prev
@@ -299,7 +323,7 @@ export default function KillChainMoment({ onReadFullReport }) {
                 onClick={() => goToStep(step + 1)}
                 disabled={step === STAGES.length - 1}
                 aria-label="Next exploit stage"
-                className="pressable inline-flex items-center gap-1 rounded-full bg-emerald-400 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-35"
+                className="pressable inline-flex items-center gap-1 rounded-full bg-green-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-35 dark:bg-green-400 dark:text-black dark:hover:bg-green-300"
               >
                 Next
                 <ChevronRight className="h-3.5 w-3.5" />

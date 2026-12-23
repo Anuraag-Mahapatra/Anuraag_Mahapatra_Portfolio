@@ -28,7 +28,7 @@ const EASE_OUT = [0.23, 1, 0.32, 1];
 const DISMISS_DISTANCE = 120;
 const DISMISS_VELOCITY = 480;
 
-function InlineTokens({ text }) {
+function InlineTokens({ text, isDark }) {
   const tokens = useMemo(() => tokenizeInline(text), [text]);
   return tokens.map((token, idx) => {
     const key = `${token.kind}-${idx}-${token.value.slice(0, 8)}`;
@@ -41,14 +41,20 @@ function InlineTokens({ text }) {
     }
     if (token.kind === 'bold') {
       return (
-        <strong key={key} className="font-semibold text-zinc-100">
+        <strong
+          key={key}
+          className={`font-semibold ${isDark ? 'text-zinc-100' : 'text-zinc-950'}`}
+        >
           {token.value}
         </strong>
       );
     }
     if (token.kind === 'italic') {
       return (
-        <em key={key} className="italic text-zinc-200">
+        <em
+          key={key}
+          className={`italic ${isDark ? 'text-zinc-200' : 'text-zinc-800'}`}
+        >
           {token.value}
         </em>
       );
@@ -57,7 +63,7 @@ function InlineTokens({ text }) {
   });
 }
 
-function CodeBlock({ lang, content }) {
+function CodeBlock({ lang, content, isDark }) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef(null);
 
@@ -79,41 +85,101 @@ function CodeBlock({ lang, content }) {
   }, [content]);
 
   return (
-    <div className="my-4 overflow-hidden rounded-xl border border-emerald-500/20 bg-[#06080A]">
-      <div className="flex items-center justify-between border-b border-white/10 px-3.5 py-2 font-['Geist_Mono',ui-monospace,monospace] text-[11px] text-zinc-400">
+    <div
+      className={`my-4 overflow-hidden rounded-xl border ${
+        isDark
+          ? 'border-green-500/20 bg-[#06080A]'
+          : 'border-green-800/15 bg-[#F1F6F3]'
+      }`}
+    >
+      <div
+        className={`flex items-center justify-between border-b px-3.5 py-2 font-['Geist_Mono',ui-monospace,monospace] text-[11px] ${
+          isDark
+            ? 'border-white/10 bg-[#0A0F0C] text-zinc-400'
+            : 'border-green-900/10 bg-[#E6EFE9] text-zinc-600'
+        }`}
+      >
         <span>{lang}</span>
         <button
           type="button"
           onClick={handleCopy}
-          className="pressable inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300"
+          className={`pressable inline-flex items-center gap-1.5 font-medium ${
+            isDark
+              ? 'text-green-400 hover:text-green-300'
+              : 'text-green-800 hover:text-green-950'
+          }`}
         >
-          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-          {copied ? 'Copied' : 'Copy'}
+          <AnimatePresence mode="wait" initial={false}>
+            {copied ? (
+              <motion.span
+                key="copied"
+                initial={{ opacity: 0, scale: 0.94, filter: 'blur(2px)' }}
+                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, scale: 0.94, filter: 'blur(2px)' }}
+                transition={{ duration: 0.14, ease: EASE_OUT }}
+                className="inline-flex items-center gap-1.5"
+              >
+                <Check className="h-3.5 w-3.5" />
+                Copied
+              </motion.span>
+            ) : (
+              <motion.span
+                key="copy"
+                initial={{ opacity: 0, scale: 0.94, filter: 'blur(2px)' }}
+                animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, scale: 0.94, filter: 'blur(2px)' }}
+                transition={{ duration: 0.14, ease: EASE_OUT }}
+                className="inline-flex items-center gap-1.5"
+              >
+                <Copy className="h-3.5 w-3.5" />
+                Copy
+              </motion.span>
+            )}
+          </AnimatePresence>
         </button>
       </div>
-      <pre className="overflow-x-auto p-3.5 font-['Geist_Mono',ui-monospace,monospace] text-xs leading-relaxed text-emerald-200">
+      <pre
+        className={`overflow-x-auto p-3.5 font-['Geist_Mono',ui-monospace,monospace] text-xs leading-relaxed ${
+          isDark ? 'text-green-200' : 'text-green-950'
+        }`}
+      >
         <code>{content}</code>
       </pre>
     </div>
   );
 }
 
-function ProofImage({ src, alt, rawSrc }) {
+function ProofImage({ src, alt, rawSrc, isDark }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
     return (
-      <div className="my-4 rounded-xl border border-dashed border-white/15 bg-[#06080A] p-4 font-['Geist_Mono',ui-monospace,monospace] text-xs text-zinc-400">
-        <p className="text-zinc-300">{alt}</p>
+      <div
+        className={`my-4 rounded-xl border border-dashed p-4 font-['Geist_Mono',ui-monospace,monospace] text-xs ${
+          isDark
+            ? 'border-white/15 bg-[#06080A] text-zinc-400'
+            : 'border-green-900/20 bg-[#F1F6F3] text-zinc-600'
+        }`}
+      >
+        <p className={isDark ? 'text-zinc-300' : 'text-zinc-900'}>{alt}</p>
         <p className="mt-1 text-[11px] text-zinc-500">
-          Host asset at <code className="text-emerald-400">public/{rawSrc.replace(/^\.\//, '')}</code>
+          Host asset at{' '}
+          <code className={isDark ? 'text-green-400' : 'text-green-800'}>
+            {`public/${rawSrc.replace(/^\.\//, '')}`}
+          </code>
         </p>
       </div>
     );
   }
 
   return (
-    <figure className="my-4 overflow-hidden rounded-xl border border-white/10 bg-[#06080A]">
+    <figure
+      className={`my-4 overflow-hidden rounded-xl border ${
+        isDark
+          ? 'border-white/10 bg-[#06080A]'
+          : 'border-green-900/15 bg-[#F1F6F3]'
+      }`}
+    >
       <img
         src={src}
         alt={alt}
@@ -125,13 +191,13 @@ function ProofImage({ src, alt, rawSrc }) {
   );
 }
 
-export default function DetailDrawer({ item, onClose }) {
+export default function DetailDrawer({ item, isDark, onClose }) {
   const [copiedLink, setCopiedLink] = useState(false);
   const linkTimerRef = useRef(null);
   const dragControls = useDragControls();
   const shouldReduceMotion = useReducedMotion();
 
-  // Single source of truth for 1:1 tracking and linked backdrop opacity
+  // Single source of truth for 1:1 drag tracking and linked backdrop fade
   const y = useMotionValue(0);
   const backdropOpacity = useTransform(y, [0, 360], [1, 0]);
 
@@ -140,6 +206,16 @@ export default function DetailDrawer({ item, onClose }) {
       y.set(0);
     }
   }, [item, y]);
+
+  // Lock background page scroll while the detail sheet is open
+  useEffect(() => {
+    if (!item) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [item]);
 
   useEffect(() => {
     return () => {
@@ -180,7 +256,10 @@ export default function DetailDrawer({ item, onClose }) {
 
   const handleDragEnd = useCallback(
     (_event, info) => {
-      if (info.offset.y > DISMISS_DISTANCE || info.velocity.y > DISMISS_VELOCITY) {
+      if (
+        info.offset.y > DISMISS_DISTANCE ||
+        info.velocity.y > DISMISS_VELOCITY
+      ) {
         onClose();
         return;
       }
@@ -203,19 +282,22 @@ export default function DetailDrawer({ item, onClose }) {
     <AnimatePresence>
       {item && (
         <motion.div
-          key="drawer-backdrop"
+          key="drawer-shell"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, pointerEvents: 'none' }}
           transition={{ duration: 0.18, ease: EASE_OUT }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 backdrop-blur-xs sm:items-center sm:p-6"
+          className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6"
         >
+          {/* Adaptive Backdrop derived 1:1 from drag progress */}
           <motion.div
-            key="drawer-dimmer"
+            key="drawer-backdrop"
             aria-hidden="true"
             style={{ opacity: backdropOpacity }}
-            className="pointer-events-none fixed inset-0"
+            className={`pointer-events-none fixed inset-0 backdrop-blur-xs ${
+              isDark ? 'bg-black/80' : 'bg-zinc-950/30'
+            }`}
           />
 
           <motion.div
@@ -234,7 +316,7 @@ export default function DetailDrawer({ item, onClose }) {
             initial={
               shouldReduceMotion
                 ? { opacity: 0 }
-                : { opacity: 0, y: 40, scale: 0.98 }
+                : { opacity: 0, y: 40, scale: 0.97 }
             }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={
@@ -242,38 +324,76 @@ export default function DetailDrawer({ item, onClose }) {
                 ? { opacity: 0, transition: { duration: 0.15 } }
                 : {
                     opacity: 0,
-                    y: 48,
-                    scale: 0.98,
-                    transition: { duration: 0.18, ease: EASE_OUT },
+                    y: 180,
+                    scale: 0.97,
+                    transition: { duration: 0.2, ease: EASE_OUT },
                   }
             }
             transition={{ duration: 0.28, ease: EASE_OUT }}
             onClick={(event) => event.stopPropagation()}
-            className="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-emerald-500/30 bg-[#090D11] shadow-[0_24px_80px_rgba(0,0,0,0.85)] sm:rounded-2xl"
+            className={`relative z-10 flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border sm:rounded-2xl ${
+              isDark
+                ? 'border-green-500/30 bg-[#090D11] text-zinc-100 shadow-[0_24px_80px_rgba(0,0,0,0.85)]'
+                : 'border-green-800/20 bg-[#FBFCFB] text-zinc-900 shadow-[0_24px_80px_rgba(15,40,25,0.18)]'
+            }`}
           >
-            {/* Dedicated Drag Handle + Header (touch-action: none so vertical drag tracks 1:1) */}
+            {/* Dedicated Drag Handle + Header */}
             <div
               onPointerDown={(event) => dragControls.start(event)}
               style={{ touchAction: 'none' }}
-              className="cursor-grab border-b border-white/10 bg-[#0B1015] px-6 pt-3 pb-5 active:cursor-grabbing"
+              className={`cursor-grab border-b px-6 pt-3 pb-5 active:cursor-grabbing ${
+                isDark
+                  ? 'border-white/10 bg-[#0B1015]'
+                  : 'border-green-900/10 bg-[#EFF5F1]'
+              }`}
             >
-              <div className="mx-auto mb-3.5 h-1 w-10 rounded-full bg-white/20" />
+              <div
+                className={`mx-auto mb-3.5 h-1 w-10 rounded-full ${
+                  isDark ? 'bg-white/20' : 'bg-green-900/20'
+                }`}
+              />
 
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 font-['Geist_Mono',ui-monospace,monospace] text-[11px] text-zinc-400 tabular-nums">
+                  <div
+                    className={`flex flex-wrap items-center gap-2 font-['Geist_Mono',ui-monospace,monospace] text-[11px] tabular-nums ${
+                      isDark ? 'text-zinc-400' : 'text-zinc-600'
+                    }`}
+                  >
                     {item.type === 'writeup' ? (
-                      <ShieldAlert className="h-3.5 w-3.5 text-emerald-400" />
+                      <ShieldAlert
+                        className={`h-3.5 w-3.5 ${
+                          isDark ? 'text-green-400' : 'text-green-700'
+                        }`}
+                      />
                     ) : (
-                      <Terminal className="h-3.5 w-3.5 text-emerald-400" />
+                      <Terminal
+                        className={`h-3.5 w-3.5 ${
+                          isDark ? 'text-green-400' : 'text-green-700'
+                        }`}
+                      />
                     )}
-                    <span className="text-emerald-400">{item.path}</span>
+                    <span
+                      className={`font-medium ${
+                        isDark ? 'text-green-400' : 'text-green-800'
+                      }`}
+                    >
+                      {item.path}
+                    </span>
                     <span>·</span>
-                    <span>{item.type === 'writeup' ? item.date : item.period}</span>
+                    <span>
+                      {item.type === 'writeup' ? item.date : item.period}
+                    </span>
                     {item.severity && (
                       <>
                         <span>·</span>
-                        <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-300">
+                        <span
+                          className={`rounded border px-1.5 py-0.5 text-[10px] ${
+                            isDark
+                              ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+                              : 'border-amber-700/25 bg-amber-50 text-amber-900'
+                          }`}
+                        >
                           {item.severity}
                         </span>
                       </>
@@ -282,7 +402,9 @@ export default function DetailDrawer({ item, onClose }) {
 
                   <h2
                     id="drawer-title"
-                    className="mt-2 text-xl font-semibold tracking-[-0.025em] text-zinc-50 sm:text-2xl"
+                    className={`mt-2 text-xl font-semibold tracking-[-0.025em] sm:text-2xl ${
+                      isDark ? 'text-zinc-50' : 'text-zinc-950'
+                    }`}
                   >
                     {item.title}
                   </h2>
@@ -293,14 +415,18 @@ export default function DetailDrawer({ item, onClose }) {
                   onClick={onClose}
                   onPointerDown={(event) => event.stopPropagation()}
                   aria-label="Close detail sheet"
-                  className="pressable shrink-0 rounded-full border border-white/10 p-2 text-zinc-400 hover:border-emerald-500/40 hover:text-emerald-300"
+                  className={`pressable shrink-0 rounded-full border p-2 ${
+                    isDark
+                      ? 'border-white/10 text-zinc-400 hover:border-green-500/40 hover:text-green-300'
+                      : 'border-green-900/15 bg-white/80 text-zinc-600 hover:border-green-700/50 hover:text-green-800'
+                  }`}
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            {/* Scrollable Body — isolated from drag listener so reading never fights touch gestures */}
+            {/* Scrollable Reader Body */}
             <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8">
               {item.type === 'writeup' ? (
                 <article className="writeup-prose">
@@ -309,21 +435,21 @@ export default function DetailDrawer({ item, onClose }) {
                     if (block.type === 'h1') {
                       return (
                         <h1 key={key}>
-                          <InlineTokens text={block.text} />
+                          <InlineTokens text={block.text} isDark={isDark} />
                         </h1>
                       );
                     }
                     if (block.type === 'h2') {
                       return (
                         <h2 key={key}>
-                          <InlineTokens text={block.text} />
+                          <InlineTokens text={block.text} isDark={isDark} />
                         </h2>
                       );
                     }
                     if (block.type === 'p') {
                       return (
                         <p key={key}>
-                          <InlineTokens text={block.text} />
+                          <InlineTokens text={block.text} isDark={isDark} />
                         </p>
                       );
                     }
@@ -332,7 +458,7 @@ export default function DetailDrawer({ item, onClose }) {
                         <ul key={key}>
                           {block.items.map((li, liIdx) => (
                             <li key={`${key}-li-${liIdx}`}>
-                              <InlineTokens text={li} />
+                              <InlineTokens text={li} isDark={isDark} />
                             </li>
                           ))}
                         </ul>
@@ -343,7 +469,7 @@ export default function DetailDrawer({ item, onClose }) {
                         <ol key={key}>
                           {block.items.map((li, liIdx) => (
                             <li key={`${key}-li-${liIdx}`}>
-                              <InlineTokens text={li} />
+                              <InlineTokens text={li} isDark={isDark} />
                             </li>
                           ))}
                         </ol>
@@ -358,16 +484,18 @@ export default function DetailDrawer({ item, onClose }) {
                           key={key}
                           lang={block.lang}
                           content={block.content}
+                          isDark={isDark}
                         />
                       );
                     }
                     if (block.type === 'image') {
                       return (
                         <ProofImage
-                          key={key}
+                          key={`${key}-${block.src}`}
                           src={block.src}
                           alt={block.alt}
                           rawSrc={block.rawSrc}
+                          isDark={isDark}
                         />
                       );
                     }
@@ -376,22 +504,40 @@ export default function DetailDrawer({ item, onClose }) {
                 </article>
               ) : (
                 <div>
-                  <p className="text-sm leading-relaxed text-zinc-300">
+                  <p
+                    className={`text-sm leading-relaxed ${
+                      isDark ? 'text-zinc-300' : 'text-zinc-700'
+                    }`}
+                  >
                     {item.summary}
                   </p>
-                  <ul className="mt-5 space-y-3 border-t border-white/10 pt-5 text-sm leading-relaxed text-zinc-400">
+                  <ul
+                    className={`mt-5 space-y-3 border-t pt-5 text-sm leading-relaxed ${
+                      isDark
+                        ? 'border-white/10 text-zinc-400'
+                        : 'border-green-900/10 text-zinc-700'
+                    }`}
+                  >
                     {item.details.map((point) => (
                       <li key={point} className="flex gap-3">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                        <span
+                          className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
+                            isDark ? 'bg-green-400' : 'bg-green-700'
+                          }`}
+                        />
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-6 flex flex-wrap gap-1.5">
+                  <div className="mt-6 flex flex-wrap gap-2">
                     {item.stack.map((tech) => (
                       <span
                         key={`${item.id}-${tech}`}
-                        className="rounded border border-white/10 bg-white/[0.03] px-2.5 py-1 font-['Geist_Mono',ui-monospace,monospace] text-xs text-zinc-300"
+                        className={`skill-tile rounded border px-2.5 py-1 font-['Geist_Mono',ui-monospace,monospace] text-xs ${
+                          isDark
+                            ? 'border-white/10 bg-white/[0.03] text-zinc-300'
+                            : 'border-green-900/15 bg-[#F1F6F3] text-zinc-800'
+                        }`}
                       >
                         {tech}
                       </span>
@@ -402,26 +548,84 @@ export default function DetailDrawer({ item, onClose }) {
             </div>
 
             {/* Footer Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0B1015] px-6 py-4">
+            <div
+              className={`flex flex-wrap items-center justify-between gap-3 border-t px-6 py-4 ${
+                isDark
+                  ? 'border-white/10 bg-[#0B1015]'
+                  : 'border-green-900/10 bg-[#EFF5F1]'
+              }`}
+            >
               {item.type === 'writeup' ? (
                 <>
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={handleCopyPermalink}
-                      className="pressable inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-2 text-xs font-medium text-zinc-200 hover:border-emerald-500/40"
+                      className={`pressable inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium ${
+                        isDark
+                          ? 'border-white/10 text-zinc-200 hover:border-green-500/40'
+                          : 'border-green-900/15 bg-white text-zinc-800 hover:border-green-700/50 hover:text-green-900'
+                      }`}
                     >
-                      {copiedLink ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-400" />
-                          Link Copied
-                        </>
-                      ) : (
-                        <>
-                          <Link2 className="h-3.5 w-3.5 text-zinc-400" />
-                          Copy Link
-                        </>
-                      )}
+                      <AnimatePresence mode="wait" initial={false}>
+                        {copiedLink ? (
+                          <motion.span
+                            key="link-copied"
+                            initial={{
+                              opacity: 0,
+                              scale: 0.94,
+                              filter: 'blur(2px)',
+                            }}
+                            animate={{
+                              opacity: 1,
+                              scale: 1,
+                              filter: 'blur(0px)',
+                            }}
+                            exit={{
+                              opacity: 0,
+                              scale: 0.94,
+                              filter: 'blur(2px)',
+                            }}
+                            transition={{ duration: 0.14, ease: EASE_OUT }}
+                            className="inline-flex items-center gap-1.5"
+                          >
+                            <Check
+                              className={`h-3.5 w-3.5 ${
+                                isDark ? 'text-green-400' : 'text-green-700'
+                              }`}
+                            />
+                            Link Copied
+                          </motion.span>
+                        ) : (
+                          <motion.span
+                            key="link-copy"
+                            initial={{
+                              opacity: 0,
+                              scale: 0.94,
+                              filter: 'blur(2px)',
+                            }}
+                            animate={{
+                              opacity: 1,
+                              scale: 1,
+                              filter: 'blur(0px)',
+                            }}
+                            exit={{
+                              opacity: 0,
+                              scale: 0.94,
+                              filter: 'blur(2px)',
+                            }}
+                            transition={{ duration: 0.14, ease: EASE_OUT }}
+                            className="inline-flex items-center gap-1.5"
+                          >
+                            <Link2
+                              className={`h-3.5 w-3.5 ${
+                                isDark ? 'text-zinc-400' : 'text-zinc-500'
+                              }`}
+                            />
+                            Copy Link
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
                     </button>
 
                     <button
@@ -429,7 +633,11 @@ export default function DetailDrawer({ item, onClose }) {
                       onClick={() =>
                         downloadMarkdownFile(item.filename, item.markdown)
                       }
-                      className="pressable inline-flex items-center gap-1.5 rounded-full bg-emerald-400 px-3.5 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-300"
+                      className={`pressable inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold ${
+                        isDark
+                          ? 'bg-green-400 text-black hover:bg-green-300'
+                          : 'bg-green-700 text-white hover:bg-green-800'
+                      }`}
                     >
                       <Download className="h-3.5 w-3.5" />
                       Download .md
@@ -439,21 +647,33 @@ export default function DetailDrawer({ item, onClose }) {
                   <button
                     type="button"
                     onClick={onClose}
-                    className="pressable rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 hover:border-white/25"
+                    className={`pressable rounded-full border px-4 py-2 text-xs font-medium ${
+                      isDark
+                        ? 'border-white/10 text-zinc-300 hover:border-white/25'
+                        : 'border-green-900/15 bg-white text-zinc-700 hover:border-green-800/40'
+                    }`}
                   >
                     Close
                   </button>
                 </>
               ) : (
                 <>
-                  <span className="font-['Geist_Mono',ui-monospace,monospace] text-xs text-emerald-400 tabular-nums">
+                  <span
+                    className={`font-['Geist_Mono',ui-monospace,monospace] text-xs font-medium tabular-nums ${
+                      isDark ? 'text-green-400' : 'text-green-800'
+                    }`}
+                  >
                     {item.metric}
                   </span>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={onClose}
-                      className="pressable rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-zinc-300 hover:border-white/25"
+                      className={`pressable rounded-full border px-4 py-2 text-xs font-medium ${
+                        isDark
+                          ? 'border-white/10 text-zinc-300 hover:border-white/25'
+                          : 'border-green-900/15 bg-white text-zinc-700 hover:border-green-800/40'
+                      }`}
                     >
                       Close
                     </button>
@@ -461,10 +681,14 @@ export default function DetailDrawer({ item, onClose }) {
                       href={item.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="pressable inline-flex items-center gap-1.5 rounded-full bg-emerald-400 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-300"
+                      className={`pressable group inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold ${
+                        isDark
+                          ? 'bg-green-400 text-black hover:bg-green-300'
+                          : 'bg-green-700 text-white hover:bg-green-800'
+                      }`}
                     >
                       View on GitHub
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <ArrowUpRight className="hover-arrow h-3.5 w-3.5" />
                     </a>
                   </div>
                 </>

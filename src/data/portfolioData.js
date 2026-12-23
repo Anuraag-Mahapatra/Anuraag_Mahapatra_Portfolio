@@ -128,24 +128,7 @@ const FENCE = '```';
 
 /**
  * READ-ONLY WRITEUPS REGISTRY (Backend/Code-Managed Only)
- * To add future bug reports, append a new object to this array and redeploy.
- *
- * Template:
- * {
- *   id: 'unique-slug',
- *   type: 'writeup',
- *   filename: 'Report_Name.md',
- *   path: '~/writeups/report-name.md',
- *   title: 'Vulnerability Title',
- *   target: 'Target App',
- *   severity: 'P1 - Critical',
- *   cwe: 'CWE-XXX',
- *   date: '2026-12-18',
- *   summary: 'Short 1-2 sentence overview.',
- *   tags: ['Web', 'Auth'],
- *   pocCurl: "curl ...",
- *   markdown: [ '# Title', '', '## Summary', '...' ].join('\n')
- * }
+ * Append future vulnerability reports to this array and redeploy.
  */
 export const WRITEUPS = [
   {

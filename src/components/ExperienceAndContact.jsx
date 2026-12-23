@@ -31,31 +31,31 @@ export default function ExperienceAndContact() {
       <section id="experience" className="scroll-mt-24 py-24">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="font-['Geist_Mono',ui-monospace,monospace] text-xs uppercase tracking-widest text-emerald-400">
-              05 // Operation Logs
+            <p className="font-['Geist_Mono',ui-monospace,monospace] text-xs uppercase tracking-widest text-green-700 dark:text-green-400">
+              {'05 // Operation Logs'}
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-zinc-50">
+            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-zinc-950 dark:text-zinc-50">
               Leadership &amp; security internships.
             </h2>
 
-            <div className="mt-10 divide-y divide-white/10 border-t border-b border-white/10">
+            <div className="mt-10 divide-y divide-zinc-200 border-t border-b border-zinc-200 dark:divide-white/10 dark:border-white/10">
               {EXPERIENCE.map((item) => (
                 <div
                   key={item.id}
-                  className="py-6 transition-colors duration-200 hover:bg-white/[0.015]"
+                  className="py-6 transition-colors duration-200 hover:bg-zinc-900/[0.02] dark:hover:bg-white/[0.015]"
                 >
                   <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                    <h3 className="text-base font-semibold tracking-[-0.01em] text-zinc-100">
+                    <h3 className="text-base font-semibold tracking-[-0.01em] text-zinc-950 dark:text-zinc-100">
                       {item.role}
                     </h3>
                     <span className="font-['Geist_Mono',ui-monospace,monospace] text-xs text-zinc-500 tabular-nums">
-                      [{item.period}]
+                      {`[${item.period}]`}
                     </span>
                   </div>
-                  <p className="mt-1 font-['Geist_Mono',ui-monospace,monospace] text-xs text-emerald-400">
+                  <p className="mt-1 font-['Geist_Mono',ui-monospace,monospace] text-xs font-medium text-green-700 dark:text-green-400">
                     {item.org}
                   </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                     {item.summary}
                   </p>
                 </div>
@@ -64,10 +64,10 @@ export default function ExperienceAndContact() {
           </div>
 
           <div className="lg:col-span-5">
-            <p className="font-['Geist_Mono',ui-monospace,monospace] text-xs uppercase tracking-widest text-emerald-400">
+            <p className="font-['Geist_Mono',ui-monospace,monospace] text-xs uppercase tracking-widest text-green-700 dark:text-green-400">
               Technical Arsenal
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-zinc-50">
+            <h2 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-zinc-950 dark:text-zinc-50">
               Tools &amp; stack.
             </h2>
 
@@ -75,16 +75,16 @@ export default function ExperienceAndContact() {
               {SKILL_GROUPS.map((group) => (
                 <div
                   key={group.id}
-                  className="rounded-2xl border border-white/10 bg-[#0A0E12] p-5"
+                  className="rounded-2xl border border-zinc-200 bg-white/95 p-5 shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:border-white/10 dark:bg-[#0A0E12]/95 dark:shadow-none"
                 >
-                  <h3 className="font-['Geist_Mono',ui-monospace,monospace] text-xs uppercase tracking-wider text-emerald-400/90">
+                  <h3 className="font-['Geist_Mono',ui-monospace,monospace] text-xs uppercase tracking-wider text-green-700 dark:text-green-400/90">
                     {group.label}
                   </h3>
                   <div className="mt-3.5 flex flex-wrap gap-2">
                     {group.items.map((skill) => (
                       <span
                         key={`${group.id}-${skill}`}
-                        className="rounded border border-white/10 bg-white/[0.02] px-2.5 py-1 font-['Geist_Mono',ui-monospace,monospace] text-xs text-zinc-300"
+                        className="skill-tile rounded border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-['Geist_Mono',ui-monospace,monospace] text-xs text-zinc-700 dark:border-white/10 dark:bg-white/[0.02] dark:text-zinc-300"
                       >
                         {skill}
                       </span>
@@ -97,17 +97,17 @@ export default function ExperienceAndContact() {
         </div>
       </section>
 
-      <hr className="border-white/10" />
+      <hr className="border-zinc-200 dark:border-green-500/15" />
 
       <section id="contact" className="scroll-mt-24 py-24">
-        <div className="rounded-3xl border border-emerald-500/25 bg-[#0A0E12] p-8 sm:p-12">
-          <p className="font-['Geist_Mono',ui-monospace,monospace] text-xs uppercase tracking-widest text-emerald-400">
-            06 // Establish Connection
+        <div className="rounded-3xl border border-green-700/25 bg-white/95 p-8 shadow-[0_8px_32px_rgba(0,0,0,0.04)] sm:p-12 dark:border-green-500/25 dark:bg-[#0A0E12]/95 dark:shadow-none">
+          <p className="font-['Geist_Mono',ui-monospace,monospace] text-xs uppercase tracking-widest text-green-700 dark:text-green-400">
+            {'06 // Establish Connection'}
           </p>
-          <h2 className="mt-2 max-w-xl text-3xl font-semibold tracking-[-0.03em] text-zinc-50 sm:text-4xl">
+          <h2 className="mt-2 max-w-xl text-3xl font-semibold tracking-[-0.03em] text-zinc-950 sm:text-4xl dark:text-zinc-50">
             Open to cybersecurity internships, VAPT roles &amp; CTF collaborations.
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-zinc-400">
             Based in {PROFILE.location}. Copy my email directly or connect via
             GitHub and LinkedIn.
           </p>
@@ -116,7 +116,7 @@ export default function ExperienceAndContact() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="pressable inline-flex min-w-[250px] items-center justify-center gap-2.5 rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-300"
+              className="pressable inline-flex min-w-[250px] items-center justify-center gap-2.5 rounded-full bg-green-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-800 dark:bg-green-400 dark:text-black dark:hover:bg-green-300"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {copied ? (
@@ -149,9 +149,9 @@ export default function ExperienceAndContact() {
 
             <a
               href={`mailto:${PROFILE.email}`}
-              className="pressable inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#06080A] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:border-emerald-500/40 hover:text-emerald-300"
+              className="pressable inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-zinc-50 px-5 py-2.5 text-sm font-medium text-zinc-800 hover:border-green-700/50 hover:text-green-800 dark:border-white/10 dark:bg-[#06080A] dark:text-zinc-200 dark:hover:border-green-500/40 dark:hover:text-green-300"
             >
-              <Mail className="h-4 w-4 text-emerald-400" />
+              <Mail className="h-4 w-4 text-green-700 dark:text-green-400" />
               Open Mail App
             </a>
 
@@ -159,20 +159,20 @@ export default function ExperienceAndContact() {
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="pressable group inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#06080A] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:border-emerald-500/40 hover:text-emerald-300"
+              className="pressable group inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-zinc-50 px-5 py-2.5 text-sm font-medium text-zinc-800 hover:border-green-700/50 hover:text-green-800 dark:border-white/10 dark:bg-[#06080A] dark:text-zinc-200 dark:hover:border-green-500/40 dark:hover:text-green-300"
             >
               GitHub
-              <ArrowUpRight className="hover-arrow h-3.5 w-3.5 text-zinc-400" />
+              <ArrowUpRight className="hover-arrow h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
             </a>
 
             <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="pressable group inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#06080A] px-5 py-2.5 text-sm font-medium text-zinc-200 hover:border-emerald-500/40 hover:text-emerald-300"
+              className="pressable group inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-zinc-50 px-5 py-2.5 text-sm font-medium text-zinc-800 hover:border-green-700/50 hover:text-green-800 dark:border-white/10 dark:bg-[#06080A] dark:text-zinc-200 dark:hover:border-green-500/40 dark:hover:text-green-300"
             >
               LinkedIn
-              <ArrowUpRight className="hover-arrow h-3.5 w-3.5 text-zinc-400" />
+              <ArrowUpRight className="hover-arrow h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
             </a>
           </div>
         </div>

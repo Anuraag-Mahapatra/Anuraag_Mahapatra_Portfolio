@@ -78,14 +78,46 @@ const STREAM_COLUMNS = [
   },
 ];
 
-export default function TerminalBackground({ paused }) {
+function getLineClass(line, isDark) {
+  const isPrompt = line.startsWith('root@') || line.startsWith('anuraag@');
+  const isHighlight =
+    line.startsWith('[!]') ||
+    line.startsWith('[+]') ||
+    line.startsWith('[OK]') ||
+    line.startsWith('[PATCH]') ||
+    line.startsWith('>>');
+
+  if (isPrompt) {
+    return isDark
+      ? 'font-medium text-green-300'
+      : 'font-medium text-green-950';
+  }
+  if (isHighlight) {
+    return isDark ? 'text-emerald-400' : 'text-emerald-800';
+  }
+  return isDark ? 'text-green-500/90' : 'text-green-800/85';
+}
+
+export default function TerminalBackground({ paused, isDark = true }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black select-none"
+      className={`pointer-events-none fixed inset-0 z-0 overflow-hidden select-none ${
+        isDark ? 'bg-black' : 'bg-[#F3F6F4]'
+      }`}
     >
-      {/* Flowing Green Command Columns */}
-      <div className="grid h-full w-full grid-cols-1 gap-6 px-4 opacity-30 lg:grid-cols-3 lg:px-8">
+      {/* Flowing Command Columns with Soft Top & Bottom Edge Fade */}
+      <div
+        style={{
+          maskImage:
+            'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
+        }}
+        className={`grid h-full w-full grid-cols-1 gap-6 px-4 lg:grid-cols-3 lg:px-8 ${
+          isDark ? 'opacity-35' : 'opacity-[0.34]'
+        }`}
+      >
         {STREAM_COLUMNS.map((col) => (
           <div
             key={col.id}
@@ -96,15 +128,17 @@ export default function TerminalBackground({ paused }) {
             <div
               className={`terminal-stream-track ${col.speedClass} ${
                 paused ? 'terminal-stream-paused' : ''
-              } font-['Geist_Mono',ui-monospace,monospace] text-[11px] leading-6 text-green-400/90`}
+              } font-['Geist_Mono',ui-monospace,monospace] text-[12px] leading-6 tracking-[-0.01em]`}
             >
-              {/* Render twice for seamless infinite -50% compositor loop */}
               {[0, 1].map((dup) => (
                 <div key={`${col.id}-loop-${dup}`} className="space-y-1.5 pb-6">
                   {col.lines.map((line, idx) => (
                     <p
                       key={`${col.id}-${dup}-${idx}`}
-                      className="truncate whitespace-nowrap"
+                      className={`truncate whitespace-nowrap ${getLineClass(
+                        line,
+                        isDark
+                      )}`}
                     >
                       {line}
                     </p>
@@ -116,11 +150,22 @@ export default function TerminalBackground({ paused }) {
         ))}
       </div>
 
-      {/* Subtle CRT Scanlines */}
-      <div className="scanlines absolute inset-0 opacity-35" />
+      {/* Subtle Scanlines */}
+      <div
+        className={`scanlines absolute inset-0 ${
+          isDark ? 'opacity-20' : 'opacity-15'
+        }`}
+      />
 
-      {/* Center Radial Vignette so Foreground Cards Stay High-Contrast */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_78%_70%_at_50%_42%,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0.88)_100%)]" />
+      {/* Center Reading Corridor Veil: Softens Behind Main Copy, Leaves Margins Clear */}
+      <div
+        style={{
+          background: isDark
+            ? 'radial-gradient(ellipse 62% 72% at 50% 50%, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.32) 65%, rgba(0, 0, 0, 0.08) 100%)'
+            : 'radial-gradient(ellipse 62% 72% at 50% 50%, rgba(243, 246, 244, 0.72) 0%, rgba(243, 246, 244, 0.34) 65%, rgba(243, 246, 244, 0.08) 100%)',
+        }}
+        className="absolute inset-0"
+      />
     </div>
   );
 }
